@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your personalized CodeBridge learning dashboard.">
+  <link rel="stylesheet" href="codebridge.css">
+  <script type="module" src="js/dashboard.js"></script>
+  <title>Dashboard | CodeBridge</title>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="CodeBridge home"><span class="brand-mark" aria-hidden="true">CB</span><span>CodeBridge</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="lessons.html">Courses</a>
+        <a class="nav-link active" href="dashboard.html" aria-current="page">Dashboard</a>
+        <a class="nav-link" href="contact.html">About</a>
+        <a class="nav-link" href="auth.html#signup">Create Account</a>
+      </div>
+      <button class="nav-action" type="button" data-signout>Sign Out</button>
+    </nav>
+  </header>
+  <main class="dashboard-main" id="dashboard-main" hidden>
+    <section class="dashboard-hero">
+      <div><p class="eyebrow">YOUR LEARNING SPACE</p><h1 id="welcome-name">Welcome back.</h1></div>
+      <a class="primary-link" id="continue-link" href="lesson.html?id=python-01">Continue Learning <span aria-hidden="true">&#8594;</span></a>
+    </section>
+    <section class="dashboard-stats" aria-label="Learning statistics">
+      <article><span>Lessons completed</span><strong id="completed-count">0</strong></article>
+      <article><span>Course progress</span><strong id="course-progress">0%</strong></article>
+      <article><span>Latest quiz</span><strong id="quiz-average">--</strong></article>
+    </section>
+    <section class="dashboard-grid">
+      <article class="dashboard-panel">
+        <p class="eyebrow">CURRENT COURSE</p>
+        <h2>Python Foundations</h2>
+        <div class="progress-track" aria-label="Python course progress"><span id="course-progress-bar"></span></div>
+        <p id="recommendation">Recommended next lesson: Welcome to Python</p>
+        <a class="text-link" id="recommended-link" href="lesson.html?id=python-01">Open recommended lesson &#8594;</a>
+      </article>
+      <article class="dashboard-panel">
+        <p class="eyebrow">RECENT ACTIVITY</p>
+        <ul class="activity-list" id="activity-list"><li>Start your first lesson to build activity.</li></ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

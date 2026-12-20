@@ -95,3 +95,7 @@ if (contactForm instanceof HTMLFormElement && formStatus instanceof HTMLElement)
 		formStatus.textContent = '';
 	});
 }
+
+import("./js/auth.js").catch((error) => {
+	console.error("Could not load authentication controls", error);
+});

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in or create a CodeBridge student account.">
+  <link rel="stylesheet" href="codebridge.css">
+  <script type="module" src="js/auth.js"></script>
+  <title>Sign In | CodeBridge</title>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="CodeBridge home"><span class="brand-mark" aria-hidden="true">CB</span><span>CodeBridge</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="lessons.html">Courses</a>
+        <a class="nav-link" data-auth-dashboard href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="contact.html">About</a>
+        <a class="nav-link active" href="auth.html#signup">Create Account</a>
+      </div>
+      <a class="nav-action" data-auth-action href="auth.html">Sign In <span aria-hidden="true">&#8594;</span></a>
+    </nav>
+  </header>
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="auth-tabs" role="tablist" aria-label="Authentication">
+        <button type="button" class="auth-tab active" data-auth-tab="signin" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">Create Account</button>
+      </div>
+      <div id="auth-panels">
+        <form id="signin-form" class="auth-form" novalidate>
+          <p class="eyebrow">WELCOME BACK</p>
+          <h1 id="auth-title">Continue learning.</h1>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" minlength="6" required></label>
+          <button class="primary-link" type="submit">Sign In <span aria-hidden="true">&#8594;</span></button>
+          <button class="text-button" type="button" id="reset-password">Forgot password?</button>
+        </form>
+        <form id="signup-form" class="auth-form" hidden novalidate>
+          <p class="eyebrow">START YOUR JOURNEY</p>
+          <h2>Create your account.</h2>
+          <label>Name<input type="text" name="name" autocomplete="name" minlength="2" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Password<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+          <button class="primary-link" type="submit">Create Account <span aria-hidden="true">&#8594;</span></button>
+        </form>
+      </div>
+      <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

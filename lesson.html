@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive CodeBridge Python lesson with exercises and quiz.">
+  <link rel="stylesheet" href="codebridge.css">
+  <script type="module" src="js/lesson.js"></script>
+  <title>Lesson | CodeBridge</title>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="CodeBridge home"><span class="brand-mark" aria-hidden="true">CB</span><span>CodeBridge</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="lessons.html">Courses</a>
+        <a class="nav-link" data-auth-dashboard href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="contact.html">About</a>
+        <a class="nav-link" href="auth.html#signup">Create Account</a>
+      </div>
+      <a class="nav-action" data-auth-action href="auth.html">Sign In <span aria-hidden="true">&#8594;</span></a>
+    </nav>
+  </header>
+  <main class="lesson-layout">
+    <aside class="lesson-sidebar" aria-label="Python course lessons">
+      <a class="sidebar-back" href="lessons.html">&#8592; All courses</a>
+      <p class="eyebrow">PYTHON · 50 LESSONS</p>
+      <nav id="lesson-nav" class="lesson-nav"></nav>
+    </aside>
+    <article class="lesson-content">
+      <header class="lesson-header">
+        <p class="eyebrow" id="lesson-position">LESSON 01</p>
+        <h1 id="lesson-title">Loading lesson...</h1>
+        <p id="lesson-summary"></p>
+        <div class="lesson-meta"><span id="lesson-time"></span><span id="lesson-level"></span></div>
+      </header>
+      <section id="lesson-objectives"></section>
+      <section id="lesson-explanation"></section>
+      <section id="lesson-example"></section>
+      <section id="lesson-applications"></section>
+      <section id="lesson-exercises"></section>
+      <section id="lesson-summary"></section>
+      <section class="quiz-section" id="lesson-quiz">
+        <p class="eyebrow">KNOWLEDGE CHECK</p>
+        <h2>Lesson Quiz</h2>
+        <form id="quiz-form"></form>
+        <div class="quiz-actions">
+          <button class="primary-link" type="submit" form="quiz-form">Submit Quiz</button>
+          <button class="secondary-button" type="button" id="retake-quiz" hidden>Retake Quiz</button>
+        </div>
+        <p id="quiz-result" class="quiz-result" role="status" aria-live="polite"></p>
+      </section>
+      <nav class="lesson-pagination" aria-label="Lesson navigation">
+        <a id="previous-lesson" class="pagination-link" href="#">&#8592; Previous Lesson</a>
+        <button id="complete-lesson" class="primary-link" type="button">Mark Lesson Complete</button>
+        <a id="next-lesson" class="pagination-link" href="#">Next Lesson &#8594;</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>

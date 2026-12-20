@@ -6,6 +6,7 @@
     <meta name="description" content="Explore CodeBridge Python classes from beginner fundamentals to advanced programming concepts.">
     <link rel="stylesheet" href="codebridge.css">
     <script src="codebridge.js" defer></script>
+    <script type="module" src="js/lesson-catalog.js"></script>
     <title>Python Classes | CodeBridge</title>
 </head>
 <body>
@@ -17,10 +18,12 @@
             </a>
             <div class="nav-links">
                 <a class="nav-link" href="index.html">Home</a>
-                <a class="nav-link active" href="lessons.html" aria-current="page">Lessons</a>
-                <a class="nav-link" href="contact.html">Contact</a>
+                <a class="nav-link active" href="lessons.html" aria-current="page">Courses</a>
+                <a class="nav-link" data-auth-dashboard href="dashboard.html">Dashboard</a>
+                <a class="nav-link" href="contact.html">About</a>
+                <a class="nav-link" href="auth.html#signup">Create Account</a>
             </div>
-            <a class="nav-action" href="#class-list">Browse classes <span aria-hidden="true">&#8595;</span></a>
+            <a class="nav-action" data-auth-action href="auth.html">Sign In <span aria-hidden="true">&#8594;</span></a>
         </nav>
     </header>
 
@@ -38,63 +41,17 @@
                     <p class="eyebrow">THE PYTHON CLASSROOM</p>
                     <h2 id="class-list-title">Choose your next step.</h2>
                 </div>
-                <p>Lesson outlines are ready to be filled with tutorials, examples, and exercises.</p>
+                <p>Follow one clear 50-lesson path from Python fundamentals to a complete capstone project.</p>
             </div>
             <div class="level-filters" role="group" aria-label="Filter classes by level">
-                <button class="level-filter active" type="button" data-level="all" aria-pressed="true">All classes <span>6</span></button>
-                <button class="level-filter" id="beginner" type="button" data-level="beginner" aria-pressed="false">Beginner <span>2</span></button>
-                <button class="level-filter" id="intermediate" type="button" data-level="intermediate" aria-pressed="false">Intermediate <span>2</span></button>
-                <button class="level-filter" id="advanced" type="button" data-level="advanced" aria-pressed="false">Advanced <span>2</span></button>
-                <p class="filter-status" id="filter-status" aria-live="polite">Showing all 6 classes</p>
+                <button class="level-filter active" type="button" data-level="all" aria-pressed="true">All lessons <span>50</span></button>
+                <button class="level-filter" id="beginner" type="button" data-level="beginner" aria-pressed="false">Beginner <span>26</span></button>
+                <button class="level-filter" id="intermediate" type="button" data-level="intermediate" aria-pressed="false">Intermediate <span>14</span></button>
+                <button class="level-filter" id="advanced" type="button" data-level="advanced" aria-pressed="false">Advanced <span>10</span></button>
+                <p class="filter-status" id="filter-status" aria-live="polite">Showing all 50 lessons</p>
             </div>
 
-            <div class="lesson-grid class-grid">
-                <article class="lesson-card" data-level="beginner">
-                    <span class="lesson-level">BEGINNER · 01</span>
-                    <h3>Python foundations</h3>
-                    <p>Meet variables, strings, numbers, and the first steps of writing a Python program.</p>
-                    <a class="lesson-button" href="#python-foundations">Start Learning <span aria-hidden="true">&#8594;</span></a>
-                </article>
-                <article class="lesson-card" data-level="beginner">
-                    <span class="lesson-level">BEGINNER · 02</span>
-                    <h3>Input, output &amp; decisions</h3>
-                    <p>Ask for input, display results, and make choices with conditional statements.</p>
-                    <a class="lesson-button" href="#python-decisions">Start Learning <span aria-hidden="true">&#8594;</span></a>
-                </article>
-                <article class="lesson-card" data-level="intermediate">
-                    <span class="lesson-level">INTERMEDIATE · 01</span>
-                    <h3>Loops &amp; repetition</h3>
-                    <p>Use for and while loops to repeat actions and work through collections.</p>
-                    <a class="lesson-button" href="#python-loops">Start Learning <span aria-hidden="true">&#8594;</span></a>
-                </article>
-                <article class="lesson-card" data-level="intermediate">
-                    <span class="lesson-level">INTERMEDIATE · 02</span>
-                    <h3>Functions &amp; reusable code</h3>
-                    <p>Break a problem into named steps with functions, parameters, and return values.</p>
-                    <a class="lesson-button" href="#python-functions">Start Learning <span aria-hidden="true">&#8594;</span></a>
-                </article>
-                <article class="lesson-card" data-level="advanced">
-                    <span class="lesson-level">ADVANCED · 01</span>
-                    <h3>Collections &amp; data</h3>
-                    <p>Organize information with lists and dictionaries, then transform it confidently.</p>
-                    <a class="lesson-button" href="#python-collections">Start Learning <span aria-hidden="true">&#8594;</span></a>
-                </article>
-                <article class="lesson-card" data-level="advanced">
-                    <span class="lesson-level">ADVANCED · 02</span>
-                    <h3>Build a Python project</h3>
-                    <p>Bring core concepts together to plan and build a small independent program.</p>
-                    <a class="lesson-button" href="#python-project">Start Learning <span aria-hidden="true">&#8594;</span></a>
-                </article>
-            </div>
-
-            <div class="lesson-placeholders" aria-label="Python lesson outlines">
-                <details id="python-foundations"><summary>Python foundations <span>Beginner lesson outline</span></summary><p>Lesson content is not available yet. Add learning goals, a guided Python example, and a short practice exercise here.</p></details>
-                <details id="python-decisions"><summary>Input, output &amp; decisions <span>Beginner lesson outline</span></summary><p>Lesson content is not available yet. Add learning goals, a guided Python example, and a short practice exercise here.</p></details>
-                <details id="python-loops"><summary>Loops &amp; repetition <span>Intermediate lesson outline</span></summary><p>Lesson content is not available yet. Add learning goals, a guided Python example, and a short practice exercise here.</p></details>
-                <details id="python-functions"><summary>Functions &amp; reusable code <span>Intermediate lesson outline</span></summary><p>Lesson content is not available yet. Add learning goals, a guided Python example, and a short practice exercise here.</p></details>
-                <details id="python-collections"><summary>Collections &amp; data <span>Advanced lesson outline</span></summary><p>Lesson content is not available yet. Add learning goals, a guided Python example, and a short practice exercise here.</p></details>
-                <details id="python-project"><summary>Build a Python project <span>Advanced lesson outline</span></summary><p>Lesson content is not available yet. Add learning goals, a guided Python example, and a short practice exercise here.</p></details>
-            </div>
+            <div class="lesson-grid class-grid" id="catalog-grid"></div>
         </section>
 
         <section class="callout-section class-callout" aria-labelledby="class-callout-title">
@@ -103,7 +60,7 @@
                 <h2 id="class-callout-title">Begin with Python foundations.</h2>
                 <p>Everyone can start with the basics and learn at their own pace.</p>
             </div>
-            <a class="primary-link" href="#python-foundations">Start with the basics <span aria-hidden="true">&#8594;</span></a>
+            <a class="primary-link" href="lesson.html?id=python-01">Start with the basics <span aria-hidden="true">&#8594;</span></a>
         </section>
     </main>
 
