@@ -2059,6 +2059,22 @@ h2 {
 	cursor: pointer;
 }
 
+.chatbot-input-row button:disabled {
+	opacity: 0.55;
+	cursor: wait;
+}
+
+.chatbot-loading {
+	color: var(--muted);
+	font-family: 'DM Mono', monospace;
+	font-size: 11px;
+}
+
+.chatbot-error {
+	border-color: rgba(241, 186, 134, 0.55);
+	color: #f1ba86;
+}
+
 @media (max-width: 900px) {
 	.lesson-layout {
 		width: min(100% - 36px, 760px);
