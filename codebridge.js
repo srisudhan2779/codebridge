@@ -96,6 +96,67 @@ if (contactForm instanceof HTMLFormElement && formStatus instanceof HTMLElement)
 	});
 }
 
+const chatbotToggle = document.querySelector('#chatbot-toggle');
+const chatbotPanel = document.querySelector('#chatbot-panel');
+const chatbotClose = document.querySelector('#chatbot-close');
+const chatbotForm = document.querySelector('#chatbot-form');
+const chatbotInput = document.querySelector('#chatbot-input');
+const chatbotMessages = document.querySelector('#chatbot-messages');
+
+function setChatbotOpen(isOpen) {
+	if (!(chatbotPanel instanceof HTMLElement) || !(chatbotToggle instanceof HTMLButtonElement)) return;
+
+	chatbotPanel.hidden = !isOpen;
+	chatbotToggle.setAttribute('aria-expanded', String(isOpen));
+	chatbotToggle.classList.toggle('is-open', isOpen);
+
+	if (isOpen && chatbotInput instanceof HTMLInputElement) {
+		chatbotInput.focus();
+	}
+}
+
+if (chatbotToggle instanceof HTMLButtonElement) {
+	chatbotToggle.addEventListener('click', () => {
+		setChatbotOpen(chatbotPanel instanceof HTMLElement && chatbotPanel.hidden);
+	});
+}
+
+if (chatbotClose instanceof HTMLButtonElement) {
+	chatbotClose.addEventListener('click', () => setChatbotOpen(false));
+}
+
+document.addEventListener('keydown', (event) => {
+	if (event.key === 'Escape') setChatbotOpen(false);
+});
+
+if (
+	chatbotForm instanceof HTMLFormElement &&
+	chatbotInput instanceof HTMLInputElement &&
+	chatbotMessages instanceof HTMLElement
+) {
+	chatbotForm.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const message = chatbotInput.value.trim();
+		if (!message) return;
+
+		const userMessage = document.createElement('div');
+		userMessage.className = 'chat-message user-message';
+		userMessage.textContent = message;
+		chatbotMessages.appendChild(userMessage);
+
+		chatbotInput.value = '';
+		chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+		window.setTimeout(() => {
+			const assistantMessage = document.createElement('div');
+			assistantMessage.className = 'chat-message chatbot-message';
+			assistantMessage.textContent = 'Thanks for your message! AI responses will be connected here soon.';
+			chatbotMessages.appendChild(assistantMessage);
+			chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+		}, 300);
+	});
+}
+
 import("./js/auth.js").catch((error) => {
 	console.error("Could not load authentication controls", error);
 });

@@ -126,6 +126,37 @@
         </section>
     </main>
 
+    <aside class="chatbot" aria-label="CodeBridge chatbot">
+        <button class="chatbot-toggle" id="chatbot-toggle" type="button" aria-expanded="false" aria-controls="chatbot-panel">
+            <span aria-hidden="true">CB</span>
+            <span class="chatbot-toggle-label">Ask CodeBridge</span>
+        </button>
+
+        <section class="chatbot-panel" id="chatbot-panel" aria-labelledby="chatbot-title" hidden>
+            <header class="chatbot-header">
+                <div>
+                    <p class="eyebrow">CODEBRIDGE ASSISTANT</p>
+                    <h2 id="chatbot-title">Python chat</h2>
+                </div>
+                <button class="chatbot-close" id="chatbot-close" type="button" aria-label="Close chatbot">&times;</button>
+            </header>
+
+            <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite">
+                <div class="chat-message chatbot-message">
+                    Hi! I’m the CodeBridge assistant. What would you like to learn?
+                </div>
+            </div>
+
+            <form class="chatbot-form" id="chatbot-form">
+                <label class="chatbot-label" for="chatbot-input">Your message</label>
+                <div class="chatbot-input-row">
+                    <input id="chatbot-input" name="message" type="text" autocomplete="off" placeholder="Ask a Python question..." required>
+                    <button type="submit">Send</button>
+                </div>
+            </form>
+        </section>
+    </aside>
+
     <footer class="site-footer">
         <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">CB</span><span>CodeBridge</span></a>
         <p>Python skills, one step at a time.</p>
