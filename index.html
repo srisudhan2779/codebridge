@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Learn Python with CodeBridge's friendly classes, hands-on exercises, and beginner-to-advanced learning paths.">
-    <link rel="stylesheet" href="codebridge.css?v=4">
-    <script src="codebridge.js?v=4" defer></script>
+    <link rel="stylesheet" href="codebridge.css?v=9">
+    <script src="codebridge.js?v=9" defer></script>
     <title>CodeBridge | Python Classes for Every Beginner</title>
 </head>
 <body>
@@ -143,14 +143,18 @@
 
             <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite">
                 <div class="chat-message chatbot-message">
-                    Hi! I’m the CodeBridge assistant. What would you like to learn?
+                    Hi! Ask me about Python or using CodeBridge.
+                </div>
+                <div class="chatbot-model-loader" id="chatbot-model-loader">
+                    <button class="chatbot-load-button" id="chatbot-load-button" type="button">Load AI model</button>
+                    <p class="chatbot-progress" id="chatbot-progress" role="status" aria-live="polite">The model runs locally in your browser.</p>
                 </div>
             </div>
 
             <form class="chatbot-form" id="chatbot-form">
                 <label class="chatbot-label" for="chatbot-input">Your message</label>
                 <div class="chatbot-input-row">
-                    <input id="chatbot-input" name="message" type="text" autocomplete="off" placeholder="Ask a question" required>
+                    <input id="chatbot-input" name="message" type="text" autocomplete="off" placeholder="Ask about Python or CodeBridge" required>
                     <button type="submit">Send</button>
                 </div>
             </form>

@@ -129,71 +129,10 @@ document.addEventListener('keydown', (event) => {
 	if (event.key === 'Escape') setChatbotOpen(false);
 });
 
-if (
-	chatbotForm instanceof HTMLFormElement &&
-	chatbotInput instanceof HTMLInputElement &&
-	chatbotMessages instanceof HTMLElement
-) {
-	chatbotForm.addEventListener('submit', async (event) => {
-		event.preventDefault();
-		const message = chatbotInput.value.trim();
-		if (!message) return;
-
-		const userMessage = document.createElement('div');
-		userMessage.className = 'chat-message user-message';
-		userMessage.textContent = message;
-		chatbotMessages.appendChild(userMessage);
-
-		chatbotInput.value = '';
-		chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-
-		const sendButton = chatbotForm.querySelector('button[type="submit"]');
-		if (sendButton instanceof HTMLButtonElement) sendButton.disabled = true;
-
-		const loadingMessage = document.createElement('div');
-		loadingMessage.className = 'chat-message chatbot-message chatbot-loading';
-		loadingMessage.textContent = 'Thinking...';
-		chatbotMessages.appendChild(loadingMessage);
-		chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-
-		try {
-			const response = await fetch('http://127.0.0.1:5000/chat', {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify({ message })
-			});
-
-			if (!response.ok) {
-				throw new Error(`The chatbot server returned ${response.status}.`);
-			}
-
-			const data = await response.json();
-			const answer = typeof data.response === 'string'
-				? data.response
-				: 'The chatbot returned an unexpected response.';
-
-			loadingMessage.remove();
-			const assistantMessage = document.createElement('div');
-			assistantMessage.className = 'chat-message chatbot-message';
-			assistantMessage.textContent = answer;
-			chatbotMessages.appendChild(assistantMessage);
-		} catch (error) {
-			loadingMessage.remove();
-			const errorMessage = document.createElement('div');
-			errorMessage.className = 'chat-message chatbot-message chatbot-error';
-			errorMessage.textContent = 'I could not connect to the AI server. Please make sure the Python backend is running.';
-			chatbotMessages.appendChild(errorMessage);
-			console.error('Could not contact the chatbot backend', error);
-		} finally {
-			if (sendButton instanceof HTMLButtonElement) sendButton.disabled = false;
-			chatbotInput.focus();
-			chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-		}
-	});
-}
-
 import("./js/auth.js").catch((error) => {
 	console.error("Could not load authentication controls", error);
+});
+
+import("./js/browser-ai.js?v=9").catch((error) => {
+	console.error("Could not load the browser AI chatbot", error);
 });

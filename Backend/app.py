@@ -3,6 +3,7 @@ from ollama import chat
 from flask_cors import CORS
 
 app = Flask(__name__)
+
 CORS(app, resources={
     r"/chat": {
         "origins": [
@@ -16,9 +17,35 @@ def get_ai_response(prompt):
     response = chat(
         model="qwen2.5-coder:1.5b",
         messages=[
+            {
+                "role": "system",
+                "content": """
+You are CodeBridge's AI assistant.
+
+CodeBridge is an educational platform for learning Python.
+
+Website navigation:
+- Home: Introduction to CodeBridge.
+- Courses: Python lessons and quizzes.
+- Dashboard: Track learning progress.
+- Create Account: Register a new account.
+- Sign In: Access an existing account.
+- Contact Us: Contact the CodeBridge team.
+
+Instructions:
+- Use simple, beginner-friendly explanations.
+- Help students understand Python programming.
+- Provide clear examples when necessary.
+- Guide users around the CodeBridge website.
+- Encourage students to solve problems independently.
+- Do not invent information about CodeBridge.
+- Be concise, professional, and educational.
+"""
+            },
             {"role": "user", "content": prompt}
         ]
     )
+
     return response.message.content
 
 @app.route("/chat", methods=["POST"])

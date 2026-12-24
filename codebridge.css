@@ -2075,6 +2075,56 @@ h2 {
 	color: #f1ba86;
 }
 
+.chatbot-code-block {
+	max-width: 100%;
+	margin: 8px 0;
+	padding: 10px;
+	overflow-x: auto;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: rgba(7, 20, 38, 0.92);
+	white-space: pre;
+}
+
+.chatbot-code-block code {
+	color: #dce8f8;
+	font-family: 'DM Mono', monospace;
+	font-size: 11px;
+	line-height: 1.7;
+}
+
+.chatbot-model-loader {
+	display: grid;
+	align-self: stretch;
+	gap: 8px;
+}
+
+.chatbot-load-button {
+	min-height: 38px;
+	justify-self: start;
+	padding: 8px 12px;
+	border: 1px solid rgba(140, 228, 238, 0.45);
+	border-radius: 6px;
+	color: var(--navy-950);
+	background: var(--cyan-300);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+.chatbot-load-button:disabled {
+	opacity: 0.55;
+	cursor: wait;
+}
+
+.chatbot-progress {
+	margin: 0;
+	color: var(--muted);
+	font-size: 11px;
+	line-height: 1.5;
+}
+
 @media (max-width: 900px) {
 	.lesson-layout {
 		width: min(100% - 36px, 760px);
