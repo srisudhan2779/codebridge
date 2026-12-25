@@ -1819,6 +1819,25 @@ h2 {
 	font-size: 14px;
 }
 
+.lesson-teaching-section {
+	margin: 20px 0;
+}
+
+.lesson-teaching-section h3,
+.lesson-example-label {
+	margin-bottom: 8px;
+	color: var(--cyan-300);
+}
+
+.line-explanation-list {
+	margin: 8px 0 0;
+	padding-left: 22px;
+}
+
+.line-explanation-list li {
+	margin: 5px 0;
+}
+
 .exercise-ai-tutor {
 	border-color: rgba(140, 228, 238, 0.55) !important;
 	color: var(--cyan-300) !important;

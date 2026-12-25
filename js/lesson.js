@@ -59,14 +59,20 @@ function renderLesson() {
     section("Learning Objectives", `<ul>${lesson.objectives.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`);
 
   document.querySelector("#lesson-explanation").innerHTML =
-    section("Concept Explanation", lesson.explanation.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join(""));
+    section("Concept Explanation", lesson.explanation.map((part) =>
+      typeof part === "string"
+        ? `<p>${escapeHtml(part)}</p>`
+        : `<article class="lesson-teaching-section"><h3>${escapeHtml(part.title)}</h3><p>${escapeHtml(part.text)}</p></article>`
+    ).join(""));
 
   document.querySelector("#lesson-example").innerHTML =
     section("Code Examples", (lesson.codeExamples || [{ code: lesson.code, output: "", explanation: "" }]).map((example, index) => `
       <article class="lesson-code-example">
         <h3>Example ${index + 1}</h3>
+        <p class="lesson-example-label">${escapeHtml(example.title)}</p>
         <pre><code>${escapeHtml(example.code)}</code></pre>
-        <p><strong>What the lines do:</strong> ${escapeHtml(example.explanation)}</p>
+        <p><strong>What the lines do:</strong></p>
+        <ol class="line-explanation-list">${(example.lineExplanations || []).map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ol>
         ${example.output ? `<p><strong>Expected output:</strong></p><pre><code>${escapeHtml(example.output)}</code></pre>` : ""}
       </article>
     `).join(""));
