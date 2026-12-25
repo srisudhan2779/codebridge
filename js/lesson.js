@@ -1,6 +1,7 @@
 import { watchAuth, firebaseReady } from "./auth.js";
 import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { lessons } from "./lesson-data.js";
+import { createLessonTutor } from "./browser-ai.js";
 
 const params = new URLSearchParams(window.location.search);
 const requestedId = params.get("id") || "python-01";
@@ -8,6 +9,7 @@ const lessonIndex = Math.max(0, lessons.findIndex((lesson) => lesson.id === requ
 const lesson = lessons[lessonIndex];
 let currentUser = null;
 let progress = { completedLessons: [], quizScores: {}, currentLesson: lesson.id, activity: [] };
+let lessonTutor = null;
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -73,6 +75,7 @@ function renderLesson() {
         <button type="button" class="secondary-button exercise-hint">View Hint</button>
         <button type="button" class="secondary-button exercise-solution">View Example Solution</button>
         <button type="button" class="secondary-button exercise-save">Save Draft</button>
+        <button type="button" class="secondary-button exercise-ai-tutor">Ask AI Tutor</button>
       </div>
       <p class="exercise-output" hidden></p>
       <pre class="exercise-solution-code" hidden><code>${escapeHtml(exercise.solution)}</code></pre>
@@ -149,6 +152,29 @@ function bindExercises() {
         console.error("Could not save exercise draft", error);
         output.textContent = "Could not save the draft. Try again.";
       }
+    });
+    card.querySelector(".exercise-ai-tutor").addEventListener("click", () => {
+      if (!lessonTutor) {
+        lessonTutor = createLessonTutor({
+          panel: document.querySelector("#lesson-tutor-panel"),
+          closeButton: document.querySelector("#lesson-tutor-close"),
+          messages: document.querySelector("#lesson-tutor-messages"),
+          form: document.querySelector("#lesson-tutor-form"),
+          input: document.querySelector("#lesson-tutor-input"),
+          loadButton: document.querySelector("#lesson-tutor-load-button"),
+          progress: document.querySelector("#lesson-tutor-progress")
+        });
+      }
+      lessonTutor.open({
+        lessonTitle: lesson.title,
+        objectives: lesson.objectives,
+        explanation: lesson.explanation,
+        exerciseInstruction: exercise.instruction,
+        exerciseHint: exercise.hint,
+        exerciseNumber: index + 1,
+        code: textarea.value,
+        getCode: () => textarea.value
+      });
     });
   });
 }

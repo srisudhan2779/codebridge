@@ -1796,6 +1796,11 @@ h2 {
 	gap: 18px;
 }
 
+.exercise-ai-tutor {
+	border-color: rgba(140, 228, 238, 0.55) !important;
+	color: var(--cyan-300) !important;
+}
+
 .exercise-output {
 	margin: 12px 0 0 !important;
 	padding: 10px;
@@ -1905,6 +1910,15 @@ h2 {
 	z-index: 20;
 	right: 24px;
 	bottom: 24px;
+}
+
+.lesson-tutor-panel {
+	width: min(390px, calc(100vw - 32px));
+	height: 520px;
+}
+
+.lesson-tutor-messages {
+	height: 356px;
 }
 
 .chatbot-toggle {

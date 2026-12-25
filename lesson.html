@@ -58,5 +58,29 @@
       </nav>
     </article>
   </main>
+  <aside class="chatbot lesson-tutor" aria-label="Lesson AI tutor">
+    <section class="chatbot-panel lesson-tutor-panel" id="lesson-tutor-panel" aria-labelledby="lesson-tutor-title" hidden>
+      <header class="chatbot-header">
+        <div>
+          <p class="eyebrow">LESSON AI TUTOR</p>
+          <h2 id="lesson-tutor-title">Exercise help</h2>
+        </div>
+        <button class="chatbot-close" id="lesson-tutor-close" type="button" aria-label="Close AI tutor">&times;</button>
+      </header>
+      <div class="chatbot-messages lesson-tutor-messages" id="lesson-tutor-messages" role="log" aria-live="polite">
+        <div class="chatbot-model-loader" id="lesson-tutor-model-loader">
+          <button class="chatbot-load-button" id="lesson-tutor-load-button" type="button">Load AI tutor</button>
+          <p class="chatbot-progress" id="lesson-tutor-progress" role="status" aria-live="polite">The model runs locally in your browser.</p>
+        </div>
+      </div>
+      <form class="chatbot-form" id="lesson-tutor-form">
+        <label class="chatbot-label" for="lesson-tutor-input">Question for the AI tutor</label>
+        <div class="chatbot-input-row">
+          <input id="lesson-tutor-input" name="message" type="text" autocomplete="off" placeholder="Ask about this exercise" required>
+          <button type="submit" disabled>Send</button>
+        </div>
+      </form>
+    </section>
+  </aside>
 </body>
 </html>

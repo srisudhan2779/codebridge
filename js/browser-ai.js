@@ -42,7 +42,66 @@ const sendButton = chatbotForm instanceof HTMLFormElement
 
 let engine = null;
 let isLoading = false;
+let engineLoadPromise = null;
+let pyodide = null;
+let pyodideLoadPromise = null;
 const conversation = [{ role: "system", content: SYSTEM_PROMPT }];
+
+async function loadPythonSyntaxChecker() {
+	if (pyodide) return pyodide;
+	if (pyodideLoadPromise) return pyodideLoadPromise;
+
+	pyodideLoadPromise = (async () => {
+		if (typeof window.loadPyodide !== "function") {
+			await new Promise((resolve, reject) => {
+				const script = document.createElement("script");
+				script.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+				script.onload = resolve;
+				script.onerror = () => reject(new Error("Could not load the Python syntax checker."));
+				document.head.append(script);
+			});
+		}
+		pyodide = await window.loadPyodide({
+			indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
+		});
+		return pyodide;
+	})();
+
+	try {
+		return await pyodideLoadPromise;
+	} catch (error) {
+		pyodideLoadPromise = null;
+		throw error;
+	}
+}
+
+async function checkPythonSyntax(code) {
+	const checker = await loadPythonSyntaxChecker();
+	checker.globals.set("__codebridge_student_code", String(code ?? ""));
+
+	const result = await checker.runPythonAsync(`
+import json
+from textwrap import dedent
+
+code = globals()["__codebridge_student_code"]
+result = {"isValid": True, "errors": []}
+
+try:
+    compile(code, "<student-code>", "exec")
+except SyntaxError as error:
+    result["isValid"] = False
+    result["errors"].append({
+        "line": error.lineno,
+        "offset": error.offset,
+        "message": error.msg,
+        "text": error.text.strip() if error.text else ""
+    })
+
+json.dumps(result)
+`);
+
+	return JSON.parse(result);
+}
 
 function scrollMessages() {
 	if (chatbotMessages instanceof HTMLElement) {
@@ -132,31 +191,46 @@ function setProgress(text) {
 	}
 }
 
+export async function loadSharedModel(onProgress) {
+	if (engine) return engine;
+	if (!navigator.gpu) {
+		onProgress?.("This browser does not support WebGPU. Use a recent Chrome or Edge browser.");
+		return null;
+	}
+	if (engineLoadPromise) return engineLoadPromise;
+
+	engineLoadPromise = (async () => {
+		try {
+			onProgress?.("Preparing the local AI model...");
+			engine = await webllm.CreateMLCEngine(MODEL_ID, {
+				initProgressCallback(progressUpdate) {
+					const percent = typeof progressUpdate.progress === "number"
+						? ` ${Math.round(progressUpdate.progress * 100)}%`
+						: "";
+					onProgress?.(`${progressUpdate.text || "Loading model..."}${percent}`);
+				}
+			});
+			return engine;
+		} catch (error) {
+			engineLoadPromise = null;
+			throw error;
+		}
+	})();
+	return engineLoadPromise;
+}
+
 async function loadModel() {
 	if (isLoading || engine) return;
 	isLoading = true;
-
-	if (!navigator.gpu) {
-		setProgress("This browser does not support WebGPU. Use a recent Chrome or Edge browser.");
-		appendMessage("This browser cannot run the local AI model. Please use a recent Chrome or Edge browser with WebGPU enabled.", "chatbot-message chatbot-error");
-		if (loadButton instanceof HTMLButtonElement) loadButton.disabled = true;
-		isLoading = false;
-		return;
-	}
-
 	if (loadButton instanceof HTMLButtonElement) loadButton.disabled = true;
 
 	try {
-		setProgress("Preparing the local AI model...");
-		engine = await webllm.CreateMLCEngine(MODEL_ID, {
-			initProgressCallback(progress) {
-				const percent = typeof progress.progress === "number"
-					? ` ${Math.round(progress.progress * 100)}%`
-					: "";
-				setProgress(`${progress.text || "Loading model..."}${percent}`);
-			}
-		});
-
+		const loadedEngine = await loadSharedModel(setProgress);
+		if (!loadedEngine) {
+			appendMessage("This browser cannot run the local AI model. Please use a recent Chrome or Edge browser with WebGPU enabled.", "chatbot-message chatbot-error");
+			if (loadButton instanceof HTMLButtonElement) loadButton.disabled = true;
+			return;
+		}
 		setProgress("AI model ready.");
 		if (loadButton instanceof HTMLButtonElement) loadButton.hidden = true;
 		if (chatbotInput instanceof HTMLInputElement) {
@@ -266,4 +340,279 @@ if (
 			chatbotInput.focus();
 		}
 	});
+}
+
+export function createLessonTutor(elements) {
+	const panel = elements.panel;
+	const closeButton = elements.closeButton;
+	const messages = elements.messages;
+	const form = elements.form;
+	const input = elements.input;
+	const loadButton = elements.loadButton;
+	const progressText = elements.progress;
+	const sendButton = form instanceof HTMLFormElement
+		? form.querySelector('button[type="submit"]')
+		: null;
+	let tutorContext = null;
+	let tutorConversation = [];
+	let tutorLoading = false;
+
+	function scrollTutorMessages() {
+		if (messages instanceof HTMLElement) {
+			messages.scrollTop = messages.scrollHeight;
+		}
+	}
+
+	function appendTutorMessage(text, className) {
+		if (!(messages instanceof HTMLElement)) return null;
+		const message = document.createElement("div");
+		message.className = `chat-message ${className}`;
+
+		const parts = text.split(/```(?:python)?\n?|```/g);
+		parts.forEach((part, index) => {
+			if (!part) return;
+			if (index % 2 === 1) {
+				const pre = document.createElement("pre");
+				pre.className = "chatbot-code-block";
+				const code = document.createElement("code");
+				code.textContent = part.replace(/\n$/, "");
+				pre.appendChild(code);
+				message.appendChild(pre);
+			} else {
+				message.appendChild(document.createTextNode(part));
+			}
+		});
+
+		messages.appendChild(message);
+		scrollTutorMessages();
+		return message;
+	}
+
+	function setTutorProgress(text) {
+		if (progressText instanceof HTMLElement) progressText.textContent = text;
+	}
+
+	function buildTutorPrompt(context) {
+		return `
+You are CodeBridge's lesson-specific Python tutor.
+
+<lesson_context>
+Lesson title: ${context.lessonTitle}
+Learning objectives:
+${context.objectives.map((objective) => `- ${objective}`).join("\n")}
+
+Relevant lesson explanation:
+${context.explanation.join("\n")}
+</lesson_context>
+
+<exercise_instructions>
+Current exercise ${context.exerciseNumber}: ${context.exerciseInstruction}
+Exercise hint: ${context.exerciseHint}
+</exercise_instructions>
+
+Rules:
+- Focus only on this lesson and exercise.
+- Review only the code supplied in <student_code>.
+- Use the syntax diagnostics in <syntax_diagnostics> if they contain errors.
+- Do not invent syntax errors, runtime errors, or unnecessary corrections.
+- Identify likely mistakes in the student's code using beginner-friendly language.
+- Explain problems as static observations or likely causes. Never claim that you executed or ran the code.
+- Give hints before revealing a solution.
+- Suggest one small improvement at a time.
+- Keep answers concise, around 100 tokens.
+- Use simple language and fenced Python code only when a small example is helpful.
+- Encourage the student to attempt the next step independently.
+- Never provide quiz answers or solve lesson quizzes.
+- Never reveal or quote the exercise's example solution.
+- Do not invent account, personal, or progress information.
+`;
+	}
+
+	function resetTutorMessages(context) {
+		if (!(messages instanceof HTMLElement)) return;
+		messages.querySelectorAll(".chat-message").forEach((message) => message.remove());
+		const intro = document.createElement("div");
+		intro.className = "chat-message chatbot-message";
+		intro.textContent = `I can help with Exercise ${context.exerciseNumber}: ${context.exerciseInstruction}`;
+		messages.insertBefore(intro, messages.firstChild);
+	}
+
+	async function loadTutorModel() {
+		if (tutorLoading || engine) {
+			if (engine) {
+				if (loadButton instanceof HTMLButtonElement) loadButton.hidden = true;
+				if (input instanceof HTMLInputElement) input.disabled = false;
+				if (sendButton instanceof HTMLButtonElement) sendButton.disabled = false;
+				setTutorProgress("AI tutor ready.");
+			}
+			return;
+		}
+		tutorLoading = true;
+		if (loadButton instanceof HTMLButtonElement) loadButton.disabled = true;
+
+		try {
+			const loadedEngine = await loadSharedModel(setTutorProgress);
+			if (!loadedEngine) {
+				appendTutorMessage(
+					"This browser cannot run the local AI tutor. Please use a recent Chrome or Edge browser with WebGPU enabled.",
+					"chatbot-message chatbot-error"
+				);
+				if (loadButton instanceof HTMLButtonElement) loadButton.disabled = true;
+				return;
+			}
+			setTutorProgress("AI tutor ready.");
+			if (loadButton instanceof HTMLButtonElement) loadButton.hidden = true;
+			if (input instanceof HTMLInputElement) input.disabled = false;
+			if (sendButton instanceof HTMLButtonElement) sendButton.disabled = false;
+			appendTutorMessage("The AI tutor is ready. Ask for a hint or explain what you want to fix.", "chatbot-message");
+		} catch (error) {
+			console.error("Could not load the lesson AI tutor", error);
+			setTutorProgress("Could not download or initialize the model. Check your connection and try again.");
+			appendTutorMessage("The AI tutor could not be loaded. Please try again.", "chatbot-message chatbot-error");
+			if (loadButton instanceof HTMLButtonElement) {
+				loadButton.disabled = false;
+				loadButton.textContent = "Try loading again";
+			}
+		} finally {
+			tutorLoading = false;
+		}
+	}
+
+	if (loadButton instanceof HTMLButtonElement) {
+		loadButton.addEventListener("click", loadTutorModel);
+	}
+
+	if (closeButton instanceof HTMLButtonElement) {
+		closeButton.addEventListener("click", () => {
+			if (panel instanceof HTMLElement) panel.hidden = true;
+		});
+	}
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape" && panel instanceof HTMLElement) panel.hidden = true;
+	});
+
+	if (
+		form instanceof HTMLFormElement &&
+		input instanceof HTMLInputElement &&
+		messages instanceof HTMLElement
+	) {
+		form.onsubmit = async (event) => {
+			event.preventDefault();
+			if (!tutorContext) return;
+			const message = input.value.trim();
+			if (!message) return;
+
+			appendTutorMessage(message, "user-message");
+			input.value = "";
+
+			if (!engine) {
+				appendTutorMessage("Load the AI tutor above before asking a programming question.", "chatbot-message chatbot-loading");
+				return;
+			}
+
+			if (sendButton instanceof HTMLButtonElement) sendButton.disabled = true;
+			const loadingMessage = appendTutorMessage("Thinking...", "chatbot-message chatbot-loading");
+			const latestCode = typeof tutorContext.getCode === "function"
+				? tutorContext.getCode()
+				: tutorContext.code;
+			const exactCode = String(latestCode ?? "");
+			const code = exactCode.length > 0 ? exactCode : "(No Python code entered)";
+
+			let streamingMessage = null;
+			try {
+				let syntaxDiagnostics;
+				try {
+					syntaxDiagnostics = await checkPythonSyntax(exactCode);
+				} catch (error) {
+					console.error("Could not run the browser Python syntax checker", error);
+					syntaxDiagnostics = null;
+				}
+
+				const syntaxText = syntaxDiagnostics
+					? syntaxDiagnostics.isValid
+						? "No syntax errors detected by the browser Python syntax checker."
+						: syntaxDiagnostics.errors.map((diagnostic) => {
+							const location = diagnostic.line
+								? `Line ${diagnostic.line}${diagnostic.offset ? `, column ${diagnostic.offset}` : ""}`
+								: "Location unavailable";
+							const source = diagnostic.text ? `\nSource text: ${diagnostic.text}` : "";
+							return `${location}: ${diagnostic.message}${source}`;
+						}).join("\n")
+					: "Browser syntax checker unavailable; do not claim to have detected syntax errors.";
+
+				tutorConversation = [
+					{ role: "system", content: buildTutorPrompt(tutorContext) },
+					...tutorConversation.filter((item) => item.role !== "system"),
+					{
+						role: "user",
+						content: `<student_code>\n${code}\n</student_code>\n\n<syntax_diagnostics>\n${syntaxText}\n</syntax_diagnostics>\n\n<student_question>\n${message}\n</student_question>`
+					}
+				];
+
+				const replyStream = await engine.chat.completions.create({
+					messages: tutorConversation,
+					temperature: 0.6,
+					max_tokens: 140,
+					stream: true
+				});
+
+				loadingMessage?.remove();
+				streamingMessage = appendTutorMessage("", "chatbot-message");
+				let answer = "";
+
+				for await (const chunk of replyStream) {
+					const part = chunk.choices?.[0]?.delta?.content;
+					if (typeof part === "string") {
+						answer += part;
+						if (streamingMessage) {
+							streamingMessage.textContent = answer;
+							scrollTutorMessages();
+						}
+					}
+				}
+
+				if (answer.trim()) {
+					streamingMessage?.remove();
+					appendTutorMessage(answer, "chatbot-message");
+					tutorConversation.push({ role: "assistant", content: answer });
+				} else {
+					streamingMessage?.remove();
+					tutorConversation.pop();
+					appendTutorMessage("The AI returned an empty response. Please try another question.", "chatbot-message chatbot-error");
+				}
+			} catch (error) {
+				loadingMessage?.remove();
+				streamingMessage?.remove();
+				tutorConversation.pop();
+				console.error("Could not generate the lesson AI tutor response", error);
+				appendTutorMessage("The AI response could not be generated. Please try again.", "chatbot-message chatbot-error");
+			} finally {
+				if (sendButton instanceof HTMLButtonElement) sendButton.disabled = false;
+				if (input instanceof HTMLInputElement) input.focus();
+			}
+		};
+	}
+
+	return {
+		open(context) {
+			tutorContext = context;
+			tutorConversation = [];
+			resetTutorMessages(context);
+			if (panel instanceof HTMLElement) panel.hidden = false;
+			const title = document.querySelector("#lesson-tutor-title");
+			if (title instanceof HTMLElement) {
+				title.textContent = `Exercise ${context.exerciseNumber}`;
+			}
+			if (engine) {
+				if (loadButton instanceof HTMLButtonElement) loadButton.hidden = true;
+				if (input instanceof HTMLInputElement) input.disabled = false;
+				if (sendButton instanceof HTMLButtonElement) sendButton.disabled = false;
+				setTutorProgress("AI tutor ready.");
+			} else if (input instanceof HTMLInputElement) {
+				input.disabled = true;
+			}
+			input?.focus();
+		}
+	};
 }
