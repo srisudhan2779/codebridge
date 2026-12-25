@@ -33,6 +33,9 @@ export function watchAuth(callback) {
 
 export async function signOutUser() {
   if (!auth) throw new Error("Firebase is not configured yet.");
+  if (typeof window.__codebridgeFlushDrafts === "function") {
+    await window.__codebridgeFlushDrafts();
+  }
   await signOut(auth);
 }
 
@@ -115,6 +118,7 @@ if (signupForm) {
       await setDoc(doc(db, "studentProgress", credential.user.uid), {
         completedLessons: [],
         quizScores: {},
+        exerciseDrafts: {},
         currentLesson: "python-01",
         activity: [],
         courseProgress: { python: 0 },

@@ -10,6 +10,8 @@ const lesson = lessons[lessonIndex];
 let currentUser = null;
 let progress = { completedLessons: [], quizScores: {}, currentLesson: lesson.id, activity: [] };
 let lessonTutor = null;
+const draftSaveTimers = new Map();
+let draftSaveQueue = Promise.resolve();
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -60,15 +62,25 @@ function renderLesson() {
     section("Concept Explanation", lesson.explanation.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join(""));
 
   document.querySelector("#lesson-example").innerHTML =
-    section("Code Example", `<pre><code>${escapeHtml(lesson.code)}</code></pre>`);
+    section("Code Examples", (lesson.codeExamples || [{ code: lesson.code, output: "", explanation: "" }]).map((example, index) => `
+      <article class="lesson-code-example">
+        <h3>Example ${index + 1}</h3>
+        <pre><code>${escapeHtml(example.code)}</code></pre>
+        <p><strong>What the lines do:</strong> ${escapeHtml(example.explanation)}</p>
+        ${example.output ? `<p><strong>Expected output:</strong></p><pre><code>${escapeHtml(example.output)}</code></pre>` : ""}
+      </article>
+    `).join(""));
 
   document.querySelector("#lesson-applications").innerHTML =
     section("Real-World Applications", `<ul>${lesson.applications.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`);
+  document.querySelector("#lesson-mistakes").innerHTML =
+    section("Common Beginner Mistakes", `<ul>${lesson.mistakes.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`);
 
   const exerciseMarkup = lesson.exercises.map((exercise, index) => `
     <article class="exercise-card" data-exercise="${index}">
       <p class="exercise-number">EXERCISE ${index + 1}</p>
       <h3>${escapeHtml(exercise.instruction)}</h3>
+      <p class="exercise-expected"><strong>Expected output:</strong> ${escapeHtml(exercise.expectedOutput)}</p>
       <textarea aria-label="Code for exercise ${index + 1}" spellcheck="false"></textarea>
       <div class="exercise-actions">
         <button type="button" class="secondary-button exercise-reset">Reset</button>
@@ -77,6 +89,7 @@ function renderLesson() {
         <button type="button" class="secondary-button exercise-save">Save Draft</button>
         <button type="button" class="secondary-button exercise-ai-tutor">Ask AI Tutor</button>
       </div>
+      <p class="exercise-save-status" aria-live="polite"></p>
       <p class="exercise-output" hidden></p>
       <pre class="exercise-solution-code" hidden><code>${escapeHtml(exercise.solution)}</code></pre>
     </article>
@@ -85,7 +98,7 @@ function renderLesson() {
     section("Practice Exercises", exerciseMarkup, "exercise-list");
 
   document.querySelector("#lesson-summary").innerHTML =
-    section("Lesson Summary", `<p>${escapeHtml(lesson.summary)}</p><ul>${lesson.objectives.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`);
+    section("Lesson Summary", `<p>${escapeHtml(lesson.summary)}</p><h3>Key Takeaways</h3><ul>${lesson.objectives.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul><p>Read the code, predict the output, change one small part, and test the result.</p>`);
 
   renderQuiz();
   bindExercises();
@@ -120,9 +133,50 @@ function bindExercises() {
     const index = Number(card.dataset.exercise);
     const exercise = lesson.exercises[index];
     const textarea = card.querySelector("textarea");
+    const saveStatus = card.querySelector(".exercise-save-status");
+    const draftKey = `${lesson.id}-${index + 1}`;
+    const savedDraft = progress.exerciseDrafts?.[draftKey];
+    if (typeof savedDraft === "string") textarea.value = savedDraft;
+
+    function setDraftStatus(text) {
+      if (saveStatus) saveStatus.textContent = text;
+    }
+
+    function scheduleDraftSave() {
+      if (!currentUser) {
+        setDraftStatus("Sign in to save this draft.");
+        return;
+      }
+      progress.exerciseDrafts = {
+        ...(progress.exerciseDrafts ?? {}),
+        [draftKey]: textarea.value
+      };
+      setDraftStatus("Saving...");
+      const existingTimer = draftSaveTimers.get(draftKey);
+      if (existingTimer) window.clearTimeout(existingTimer);
+      const timer = window.setTimeout(async () => {
+        draftSaveTimers.delete(draftKey);
+        draftSaveQueue = draftSaveQueue.then(async () => {
+          try {
+            await saveProgress();
+            setDraftStatus("Saved");
+          } catch (error) {
+            console.error("Could not auto-save exercise draft", error);
+            setDraftStatus("Could not save. Try again.");
+          }
+        });
+        await draftSaveQueue;
+      }, 700);
+      draftSaveTimers.set(draftKey, timer);
+    }
+
+    textarea.addEventListener("input", scheduleDraftSave);
+    textarea.addEventListener("change", scheduleDraftSave);
+
     card.querySelector(".exercise-reset").addEventListener("click", () => {
       textarea.value = "";
       textarea.focus();
+      scheduleDraftSave();
     });
     card.querySelector(".exercise-hint").addEventListener("click", () => {
       const output = card.querySelector(".exercise-output");
@@ -141,15 +195,15 @@ function bindExercises() {
         window.setTimeout(() => { window.location.href = "auth.html"; }, 700);
         return;
       }
-      progress.exerciseDrafts = {
-        ...(progress.exerciseDrafts ?? {}),
-        [`${lesson.id}-${index + 1}`]: textarea.value
-      };
+      progress.exerciseDrafts = { ...(progress.exerciseDrafts ?? {}), [draftKey]: textarea.value };
+      setDraftStatus("Saving...");
       try {
         await saveProgress();
+        setDraftStatus("Saved");
         output.textContent = "Draft saved.";
       } catch (error) {
         console.error("Could not save exercise draft", error);
+        setDraftStatus("Could not save. Try again.");
         output.textContent = "Could not save the draft. Try again.";
       }
     });
@@ -212,6 +266,26 @@ async function saveProgress() {
     updatedAt: serverTimestamp()
   }, { merge: true });
 }
+
+async function flushPendingDraftSaves() {
+  draftSaveTimers.forEach((timer) => window.clearTimeout(timer));
+  draftSaveTimers.clear();
+  if (!currentUser || Object.keys(progress.exerciseDrafts ?? {}).length === 0) return;
+  draftSaveQueue = draftSaveQueue.then(() => saveProgress());
+  await draftSaveQueue;
+}
+
+window.__codebridgeFlushDrafts = flushPendingDraftSaves;
+
+window.addEventListener("pagehide", () => {
+  if (currentUser) void flushPendingDraftSaves();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden" && currentUser) {
+    void flushPendingDraftSaves();
+  }
+});
 
 async function markLessonComplete() {
   if (!progress.completedLessons.includes(lesson.id)) {

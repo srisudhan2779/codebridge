@@ -1,70 +1,82 @@
 const lessonSeeds = [
-  ["Welcome to Python", "Python and the interpreter", "beginner", "Understand how Python interprets instructions and why readable code matters."],
-  ["Writing Your First Program", "first programs", "beginner", "Create, save, and run a complete Python program."],
-  ["Using print()", "print and output", "beginner", "Use print() to communicate program results clearly."],
-  ["Comments and Readability", "comments", "beginner", "Explain code with comments while keeping programs maintainable."],
-  ["Variables", "variables", "beginner", "Store and reuse values using meaningful variable names."],
-  ["Strings", "string values", "beginner", "Work with text values and simple string operations."],
-  ["Numbers and Arithmetic", "numeric arithmetic", "beginner", "Use integers and floats in calculations."],
-  ["Operator Precedence", "operator precedence", "beginner", "Predict the order in which Python evaluates expressions."],
-  ["Type Conversion", "type conversion", "beginner", "Convert values between strings, integers, and floats safely."],
-  ["Getting User Input", "input()", "beginner", "Collect text and numeric information from a user."],
-  ["Boolean Values", "boolean values", "beginner", "Represent true and false conditions."],
-  ["Comparison Operators", "comparison operators", "beginner", "Compare values with equality and ordering operators."],
-  ["Logical Operators", "and, or, not", "beginner", "Combine conditions using logical operators."],
-  ["if Statements", "if statements", "beginner", "Control a program with a basic conditional branch."],
-  ["else and elif", "alternative branches", "beginner", "Handle multiple possible outcomes in decision-making code."],
-  ["Nested Conditions", "nested conditions", "beginner", "Organize related decisions and avoid unclear branching."],
-  ["Lists", "lists", "beginner", "Create ordered collections and access their items."],
-  ["List Methods", "list operations", "beginner", "Add, remove, and search list items."],
-  ["Tuples", "tuples", "beginner", "Use immutable sequences for fixed groups of values."],
-  ["Ranges", "ranges", "beginner", "Generate sequences of integers for loops and calculations."],
-  ["for Loops", "for loops", "beginner", "Repeat actions for every item in a sequence."],
-  ["while Loops", "while loops", "beginner", "Repeat actions until a condition changes."],
-  ["Loop Control", "break and continue", "beginner", "Stop or skip loop iterations when conditions require it."],
-  ["String Iteration", "string iteration", "beginner", "Process text character by character."],
-  ["Functions", "functions", "beginner", "Package reusable behavior into named functions."],
-  ["Parameters and Arguments", "function parameters", "intermediate", "Pass information into functions using parameters."],
-  ["Return Values", "return values", "intermediate", "Send results back from a function to its caller."],
-  ["Default Parameters", "default arguments", "intermediate", "Give function parameters useful fallback values."],
-  ["Local and Global Scope", "variable scope", "intermediate", "Understand where variables are available."],
-  ["Dictionaries", "dictionaries", "intermediate", "Store and retrieve labeled data using key-value pairs."],
-  ["Dictionary Methods", "dictionary operations", "intermediate", "Update, inspect, and remove dictionary data."],
-  ["Sets", "sets", "intermediate", "Represent unique, unordered collections."],
-  ["List Comprehensions", "list comprehensions", "intermediate", "Build transformed lists with concise, readable expressions."],
-  ["Nested Collections", "nested collections", "intermediate", "Organize structured data with collections inside collections."],
-  ["Working with Files", "file input and output", "intermediate", "Read and write text files responsibly."],
-  ["Exceptions", "exception handling", "intermediate", "Handle expected errors without crashing a program."],
-  ["Modules", "modules", "intermediate", "Organize code and reuse useful modules."],
-  ["Packages", "packages", "intermediate", "Install and import third-party Python packages."],
-  ["String Methods", "string methods", "intermediate", "Clean and transform text with built-in methods."],
-  ["Random and Math", "random and math", "intermediate", "Use standard-library tools for calculations and random choices."],
-  ["Object-Oriented Classes", "classes", "advanced", "Define types that combine data and behavior."],
-  ["Constructors and Attributes", "object attributes", "advanced", "Initialize objects and store instance state."],
-  ["Methods", "object methods", "advanced", "Add behavior to classes with instance methods."],
-  ["Inheritance", "inheritance", "advanced", "Reuse and specialize behavior through class inheritance."],
-  ["Type Hints", "type hints", "advanced", "Document expected types for clearer, safer code."],
-  ["Debugging", "debugging", "advanced", "Use traceback, print, and debugger techniques to diagnose defects."],
-  ["Testing with unittest", "unit testing", "advanced", "Write repeatable tests for Python functions."],
-  ["APIs with urllib", "HTTP APIs", "advanced", "Request JSON data from a web API and handle responses."],
-  ["Project Planning", "project structure", "advanced", "Break a larger program into functions and data boundaries."],
-  ["Capstone Project", "capstone project", "advanced", "Integrate core Python concepts into a complete application."]
+  ["Welcome to Python", "Python", "beginner", "Understand what Python is and how a Python program works.", 'print("Hello, Python!")', "Hello, Python!", "Use print()", "Print your name", 'print("Aisha")', 'name = "Aisha"\nprint("Hello, " + name)', "Write a print() command."],
+  ["Writing Your First Program", "first programs", "beginner", "Write and run a complete Python program.", 'print("My first program")\nprint("I am ready to learn!")', "My first program\nI am ready to learn!", "Write one program", "Print a two-line study reminder", 'print("Read")\nprint("Practice")', 'print("Take a break")\nprint("Keep learning")', "Start with a simple print() line."],
+  ["Using print()", "print()", "beginner", "Display words and answers on the screen.", 'name = "Sam"\nprint("Hello", name)', "Hello Sam", "Use print()", "Display a library greeting", 'print("Welcome to the library")', 'visitor = "Noah"\nprint("Welcome,", visitor)', "Put text inside quotes."],
+  ["Comments and Readability", "comments", "beginner", "Use comments to explain code without changing the program.", '# This line explains the next line\nprint("Ready!")', "Ready!", "Add a comment", "Label a snack plan", '# Print the snack name\nprint("Apple")', '# Print a school reminder\nprint("Bring a pencil")', "Add # before a comment."],
+  ["Variables", "variables", "beginner", "Store information in a variable and reuse it.", 'pet = "cat"\nprint(pet)', "cat", "Store a value", "Save and print a favorite sport", 'sport = "swimming"\nprint(sport)', 'color = "blue"\nprint(color)', "Give each variable a clear name."],
+  ["Strings", "strings", "beginner", "Work with text in quotes.", 'word = "Python"\nprint(word.upper())', "PYTHON", "Use string text", "Create a welcome message", 'print("Welcome " + "back")', 'city = "London"\nprint("Welcome to " + city)', "Keep matching quotes around text."],
+  ["Numbers and Arithmetic", "numbers and arithmetic", "beginner", "Add, subtract, multiply, and divide numbers.", 'snacks = 3\nprint(snacks * 2)', "6", "Calculate with numbers", "Find the total pages read", 'pages = 8\nprint(pages * 3)', 'apples = 12\nprint(apples - 3)', "Use * for multiply and / for divide."],
+  ["Operator Precedence", "operator precedence", "beginner", "Predict the order in which Python calculates expressions.", 'print(2 + 3 * 4)', "14", "Use parentheses", "Calculate a fair prize total", 'print((2 + 3) * 4)', 'print(10 - 2 * 3)', "Parentheses calculate first."],
+  ["Type Conversion", "type conversion", "beginner", "Convert text and numbers when needed.", 'age_text = "12"\nage = int(age_text)\nprint(age + 1)', "13", "Convert a number", "Add two numbers entered as text", 'one = int("4")\ntwo = int("5")\nprint(one + two)', 'coins = int("7")\nprint(coins * 2)', "Convert text before adding."],
+  ["Getting User Input", "input()", "beginner", "Ask a person for information while a program runs.", 'name = input("Your name: ")\nprint("Hi,", name)', "Your name: ...\nHi, ...", "Ask for a name", "Ask for a favorite food", 'food = input("Favorite food: ")\nprint(food)', 'animal = input("Favorite animal: ")\nprint("Nice choice:", animal)', "Treat input() as text unless converted."],
+  ["Boolean Values", "Boolean values", "beginner", "Use True and False in decisions.", 'is_ready = True\nprint(is_ready)', "True", "Create a Boolean", "Track a finished homework task", 'is_done = False\nprint(is_done)', 'has_ticket = True\nprint(has_ticket)', "Boolean values use capitals."],
+  ["Comparison Operators", "comparison operators", "beginner", "Compare two values.", 'score = 8\nprint(score >= 7)', "True", "Compare ages", "Check whether a score is high enough", 'points = 12\nprint(points > 10)', 'length = 5\nprint(length == 5)', "Use == to test equality."],
+  ["Logical Operators", "logical operators", "beginner", "Combine several conditions.", 'age = 10\nhas_ticket = True\nprint(age >= 8 and has_ticket)', "True", "Combine conditions", "Check a library pass and age", 'card = True\nprint(card and age >= 8)', 'rain = False\nprint(rain or True)', "and means both conditions must be true."],
+  ["if Statements", "if statements", "beginner", "Run code only when a condition is true.", 'temperature = 30\nif temperature > 25:\n    print("Hot day")', "Hot day", "Use an if statement", "Check whether a book is overdue", 'days = 8\nif days > 7:\n    print("Overdue")', 'temperature = 9\nif temperature < 10:\n    print("Wear a coat")', "Indent the code inside if."],
+  ["else and elif", "else and elif", "beginner", "Choose from several possible outcomes.", 'score = 60\nif score >= 70:\n    print("Pass")\nelif score >= 50:\n    print("Try again")\nelse:\n    print("Practice")', "Try again", "Add alternative paths", "Choose a lunch group", 'group = "B"\nif group == "A":\n    print("Garden")\nelse:\n    print("Cafeteria")', 'age = 12\nif age < 10:\n    print("Junior")\nelif age < 13:\n    print("Middle")\nelse:\n    print("Senior")', "Check more specific conditions first."],
+  ["Nested Conditions", "nested conditions", "beginner", "Put one condition inside another.", 'ticket = True\nage = 12\nif ticket:\n    if age >= 10:\n        print("Entry allowed")', "Entry allowed", "Nest two checks", "Check membership and weekend access", 'member = True\nif member:\n    if True:\n        print("Welcome")', 'has_raincoat = True\nraining = True\nif raining:\n    if has_raincoat:\n        print("You can go out")', "Keep the inner block indented."],
+  ["Lists", "lists", "beginner", "Store several related values in an ordered list.", 'games = ["Chess", "Ball", "Cards"]\nprint(games[0])', "Chess", "Create a list", "List classroom supplies", 'supplies = ["pencil", "eraser"]\nprint(supplies)', 'colors = ["red", "blue"]\nprint(colors[1])', "List positions begin at 0."],
+  ["List Methods", "list methods", "beginner", "Change lists by adding, removing, or finding items.", 'items = ["pen"]\nitems.append("book")\nprint(items)', "[&#39;pen&#39;, &#39;book&#39;]", "Change a list", "Update a shopping list", 'shopping = ["milk"]\nshopping.append("bread")\nprint(shopping)', 'pets = ["cat", "dog"]\npets.remove("cat")\nprint(pets)', "Call methods with a dot."],
+  ["Tuples", "tuples", "beginner", "Store a fixed group of values that should not change.", 'start = (9, 30)\nprint(start)', "(9, 30)", "Create a tuple", "Save a pair of coordinates", 'point = (4, 7)\nprint(point[0])', 'time = (10, 15)\nprint(time)', "Use parentheses for tuples."],
+  ["Ranges", "ranges", "beginner", "Create a sequence of numbers.", 'for number in range(1, 4):\n    print(number)', "1\n2\n3", "Create a number range", "Count five practice steps", 'for step in range(1, 6):\n    print(step)', 'for number in range(3):\n    print(number)', "The stop number is not included."],
+  ["for Loops", "for loops", "beginner", "Repeat an action for each item in a sequence.", 'for color in ["red", "blue"]:\n    print(color)', "red\nblue", "Repeat over a list", "Print three spelling words", 'words = ["cat", "dog", "bird"]\nfor word in words:\n    print(word)', 'for number in range(3):\n    print("Go!")', "The loop repeats for each item."],
+  ["while Loops", "while loops", "beginner", "Repeat while a condition stays true.", 'count = 1\nwhile count <= 3:\n    print(count)\n    count += 1', "1\n2\n3", "Use a while loop", "Count down a timer", 'timer = 3\nwhile timer > 0:\n    print(timer)\n    timer -= 1', 'steps = 0\nwhile steps < 2:\n    print("Step")\n    steps += 1', "Change the condition inside the loop."],
+  ["Loop Control", "break and continue", "beginner", "Stop or skip selected loop turns.", 'for number in range(1, 5):\n    if number == 3:\n        break\n    print(number)', "1\n2", "Control a loop", "Skip one item in a list", 'for number in range(4):\n    if number == 2:\n        continue\n    print(number)', 'for number in range(5):\n    if number == 3:\n        break\n    print(number)', "break stops; continue skips one turn."],
+  ["String Iteration", "string iteration", "beginner", "Visit each letter in a word.", 'for letter in "Cat":\n    print(letter)', "C\na\nt", "Loop through a word", "Print letters in a name", 'for letter in "Lily":\n    print(letter)', 'for symbol in "?!":\n    print(symbol)', "A string is a sequence of characters."],
+  ["Functions", "functions", "beginner", "Package repeated actions in a named block.", 'def greet():\n    print("Hello!")\n\ngreet()', "Hello!", "Create a function", "Create a class greeting", 'def class_greeting():\n    print("Good morning!")\n\nclass_greeting()', 'def show_score():\n    print("Score: 10")\n\nshow_score()', "Call a function using its name and ()."],
+  ["Parameters and Arguments", "function parameters", "intermediate", "Send information into a function.", 'def greet(name):\n    print("Hello", name)\n\ngreet("Mia")', "Hello Mia", "Pass a parameter", "Print a personalized medal", 'def medal(name):\n    print(name, "won!")\n\nmedal("Ari")', 'def add(a, b):\n    print(a + b)\n\nadd(4, 3)', "Parameters receive argument values."],
+  ["Return Values", "return values", "intermediate", "Send a result back from a function.", 'def double(number):\n    return number * 2\n\nprint(double(5))', "10", "Return a result", "Return a travel time", 'def next_number(number):\n    return number + 1\n\nprint(next_number(9))', 'def area(width, height):\n    return width * height\n\nprint(area(4, 3))', "return sends one result back."],
+  ["Default Parameters", "default parameters", "intermediate", "Give a parameter a fallback value.", 'def greet(name="friend"):\n    print("Hi", name)\n\ngreet()\ngreet("Lee")', "Hi friend\nHi Lee", "Add a default", "Create a default library message", 'def welcome(name="reader"):\n    print("Welcome,", name)\n\nwelcome()', 'def greet(name="student"):\n    print("Hello", name)\n\ngreet("Rae")', "Put default parameters after required ones."],
+  ["Local and Global Scope", "variable scope", "intermediate", "Understand where variables can be used.", 'name = "global"\ndef show():\n    name = "local"\n    print(name)\nshow()\nprint(name)', "local\nglobal", "Separate two scopes", "Compare local and global scores", 'score = 10\ndef play():\n    score = 5\n    print(score)\nplay()\nprint(score)', 'city = "Paris"\ndef show_city():\n    city = "Rome"\n    print(city)\nshow_city()', "Local variables live inside a function."],
+  ["Dictionaries", "dictionaries", "intermediate", "Store labeled values with keys and values.", 'scores = {"Ari": 8}\nprint(scores["Ari"])', "8", "Create a dictionary", "Save a pet's age", 'pets = {"Milo": 4}\nprint(pets["Milo"])', 'menu = {"apple": 2}\nprint(menu["apple"])', "Use a key in square brackets."],
+  ["Dictionary Methods", "dictionary methods", "intermediate", "Add, update, and inspect dictionary data.", 'prices = {"apple": 2}\nprices["pear"] = 3\nprint(prices)', "{&#39;apple&#39;: 2, &#39;pear&#39;: 3}", "Update a dictionary", "Track class room labels", 'scores = {"Ari": 7}\nscores["Ari"] = 9\nprint(scores)', 'ages = {"Milo": 4}\nprint(ages.keys())', "A key can map to a new value."],
+  ["Sets", "sets", "intermediate", "Store a collection of unique values.", 'letters = {"a", "b", "a"}\nprint(letters)', "{&#39;a&#39;, &#39;b&#39;}", "Remove duplicates", "Make a unique color list", 'colors = {"red", "blue", "red"}\nprint(colors)', 'names = {"Sam", "Mia"}\nnames.add("Leo")\nprint(names)', "Sets remove repeated values."],
+  ["List Comprehensions", "list comprehensions", "intermediate", "Build a new list with a short loop-like expression.", 'numbers = [1, 2, 3]\ndoubled = [number * 2 for number in numbers]\nprint(doubled)', "[2, 4, 6]", "Build a transformed list", "Add five to several scores", 'scores = [2, 4]\nraised = [score + 5 for score in scores]\nprint(raised)', 'sizes = [3, 5]\ndouble = [size * 2 for size in sizes]\nprint(double)', "Read a comprehension from left to right."],
+  ["Nested Collections", "nested collections", "intermediate", "Place collections inside other collections.", 'team = {"names": ["Ari", "Lee"], "score": 12}\nprint(team["names"][1])', "Lee", "Navigate nested data", "Read a student's subject result", 'student = {"scores": [8, 9]}\nprint(student["scores"][0])', 'grid = [[1, 2], [3, 4]]\nprint(grid[1][0])', "Follow one key or index at a time."],
+  ["Working with Files", "file input and output", "intermediate", "Read text from a file and write text safely.", 'with open("note.txt", "w") as file:\n    file.write("Hello")\n\nwith open("note.txt", "r") as file:\n    print(file.read())', "Hello", "Write and read a file", "Save a daily goal", 'with open("goal.txt", "w") as file:\n    file.write("Practice Python")', 'with open("note.txt", "r") as file:\n    print(file.read())', "Close files automatically with with."],
+  ["Exceptions", "exception handling", "intermediate", "Handle likely problems without stopping the whole program.", 'try:\n    print(int("cat"))\nexcept ValueError:\n    print("That is not a number")', "That is not a number", "Catch a conversion error", "Handle missing numeric input", 'try:\n    number = int("hello")\nexcept ValueError:\n    print("Please enter a number")', 'try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")', "Catch only the error you expect."],
+  ["Modules", "modules", "intermediate", "Import organized code from another Python file or library.", 'import math\nprint(math.sqrt(16))', "4.0", "Import a module", "Use the random module", 'import random\nprint(random.choice(["red", "blue"]))', 'import math\nprint(math.pi)', "Import before using module functions."],
+  ["Packages", "packages", "intermediate", "Understand and use packages made from modules.", 'import matplotlib.pyplot as plt\nplt.plot([1, 2, 3])', "A line chart appears when run.", "Import a package", "Use a package class or function", 'import statistics\nprint(statistics.mean([2, 4, 6]))', 'import statistics\nprint(statistics.median([1, 3, 9]))', "Use import and the dotted module name."],
+  ["String Methods", "string methods", "intermediate", "Transform and search text.", 'message = "  Hello  "\nprint(message.strip())', "Hello", "Clean a string", "Format a player's name", 'name = "  sam  "\nprint(name.strip().title())', 'word = "Python"\nprint(word.lower())', "Method names come after a dot."],
+  ["Random and Math", "random and math", "intermediate", "Use random choices and math tools.", 'import random\nprint(random.randint(1, 6))', "A random whole number from 1 to 6.", "Choose a random number", "Create a simple dice roll", 'import random\nprint(random.randint(1, 6))', 'import math\nprint(math.sqrt(25))', "Random results change each run."],
+  ["Object-Oriented Classes", "classes", "advanced", "Define a type that groups data and behavior.", 'class Backpack:\n    pass\n\nbag = Backpack()\nprint(type(bag).__name__)', "Backpack", "Create a class", "Create a Pet class", 'class Pet:\n    pass\n\npet = Pet()\nprint(type(pet).__name__)', 'class Book:\n    pass\n\nbook = Book()\nprint(type(book).__name__)', "A class is a type; an object is an example."],
+  ["Constructors and Attributes", "constructors and attributes", "advanced", "Give each object starting values.", 'class Pet:\n    def __init__(self, name):\n        self.name = name\n\npet = Pet("Milo")\nprint(pet.name)', "Milo", "Initialize an attribute", "Create a student with a grade", 'class Student:\n    def __init__(self, name):\n        self.name = name\n\nstudent = Student("Ari")\nprint(student.name)', 'class Phone:\n    def __init__(self, color):\n        self.color = color\n\nphone = Phone("blue")\nprint(phone.color)', "__init__ runs when an object is created."],
+  ["Methods", "object methods", "advanced", "Add actions that objects can perform.", 'class Counter:\n    def __init__(self):\n        self.value = 0\n    def add_one(self):\n        self.value += 1\n\ncounter = Counter()\ncounter.add_one()\nprint(counter.value)', "1", "Create a method", "Make a light turn on", 'class Light:\n    def __init__(self):\n        self.on = False\n    def switch_on(self):\n        self.on = True\n\nlamp = Light()\nlamp.switch_on()\nprint(lamp.on)', 'class Counter:\n    def __init__(self):\n        self.value = 0\n    def reset(self):\n        self.value = 0\n\ncount = Counter()\ncount.reset()\nprint(count.value)', "Methods receive self automatically."],
+  ["Inheritance", "inheritance", "advanced", "Reuse and extend behavior from a parent class.", 'class Animal:\n    def move(self):\n        print("Moves")\n\nclass Bird(Animal):\n    pass\n\nBird().move()', "Moves", "Reuse a parent method", "Create a child vehicle class", 'class Vehicle:\n    def start(self):\n        print("Started")\n\nclass Bike(Vehicle):\n    pass\n\nBike().start()', 'class Plant:\n    def grow(self):\n        print("Growing")\n\nclass Flower(Plant):\n    pass\n\nFlower().grow()', "The child class inherits parent behavior."],
+  ["Type Hints", "type hints", "advanced", "Describe expected value types to make code easier to read.", 'def greet(name: str) -> str:\n    return "Hello " + name\n\nprint(greet("Sam"))', "Hello Sam", "Add a type hint", "Hint a list of scores", 'def total(scores: list[int]) -> int:\n    return sum(scores)\n\nprint(total([2, 4]))', 'def double(number: int) -> int:\n    return number * 2\n\nprint(double(3))', "Hints help readers; Python does not enforce all hints."],
+  ["Debugging", "debugging", "advanced", "Find and fix mistakes step by step.", 'number = 5\nprint("Before:", number)\nnumber += 2\nprint("After:", number)', "Before: 5\nAfter: 7", "Trace a value", "Debug a wrong cart total", 'price = 3\nprint("Price:", price)\ntotal = price * 2\nprint("Total:", total)', 'temperature = 20\nprint("Starting:", temperature)\ntemperature -= 5\nprint("New:", temperature)', "Read the traceback from first to last."],
+  ["Testing with unittest", "unit testing", "advanced", "Write repeatable tests for functions.", 'import unittest\n\ndef double(number):\n    return number * 2\n\nclass TestDouble(unittest.TestCase):\n    def test_double(self):\n        self.assertEqual(double(3), 6)', "The test passes with no failures.", "Write an assertion", "Test a function that adds one", 'import unittest\n\ndef next_number(number):\n    return number + 1\n\nclass TestNext(unittest.TestCase):\n    def test_next(self):\n        self.assertEqual(next_number(4), 5)', 'import unittest\n\ndef twice(number):\n    return number * 2\n\nclass TestTwice(unittest.TestCase):\n    def test_twice(self):\n        self.assertEqual(twice(2), 4)', "A test compares actual and expected values."],
+  ["APIs with urllib", "HTTP APIs", "advanced", "Read public JSON data and handle network responses carefully.", 'import urllib.request\nimport json\n\nwith urllib.request.urlopen("https://example.com") as response:\n    print("Request received")', "Request received", "Describe an API request", "Build a safe response handler", 'import urllib.request\n\ntry:\n    with urllib.request.urlopen("https://example.com") as response:\n        print(response.status)\nexcept Exception:\n    print("Request failed")', 'import urllib.request\n\nwith urllib.request.urlopen("https://example.com") as response:\n    print(response.read(10))', "Do not assume the internet or server is available."],
+  ["Project Planning", "project structure", "advanced", "Divide a large program into small, clear parts.", 'def get_name():\n    return "Ari"\n\ndef greet(name):\n    print("Hello", name)\n\nname = get_name()\ngreet(name)', "Hello Ari", "Plan a small program", "Separate input and output", 'def read_score():\n    return 8\n\ndef show(score):\n    print("Score:", score)\n\nshow(read_score())', 'def get_item():\n    return "book"\n\ndef show_item(item):\n    print(item)\n\nshow_item(get_item())', "Give each function one clear job."],
+  ["Capstone Project", "capstone project", "advanced", "Combine Python skills into one complete beginner project.", 'name = input("Name: ")\npoints = 0\nfor task in ["Read", "Practice", "Create"]:\n    print(task)\n    points += 1\nprint("Hello", name)\nprint("Points:", points)', "Name: ...\nRead\nPractice\nCreate\nHello ...\nPoints: 3", "Build a daily tracker", "Create an independent mini project", 'tasks = ["Read", "Code", "Review"]\nfor task in tasks:\n    print(task)', 'name = "Ari"\nscore = 3\nprint(name, "earned", score, "points")', "Plan the input, process, and output first."]
 ];
 
-function makeQuiz(title, concept, index) {
+function makeQuiz(title, concept, code, output, mistake) {
   return [
-    { question: `What is the main purpose of ${concept} in this lesson?`, options: ["To store or control behavior related to the lesson topic", "To make Python faster automatically", "To delete all variables", "To replace every function"], answer: 0, explanation: `${concept} is used to express the lesson's central behavior clearly and predictably in Python.` },
-    { question: `Which approach is usually clearest when applying ${concept}?`, options: ["Copy code without reading it", "Use meaningful names and predictable structure", "Hide important steps", "Avoid testing"], answer: 1, explanation: "Clear naming and small, testable steps make code easier to understand and maintain." },
-    { question: `Before using ${concept}, what should you verify?`, options: ["The computer wallpaper", "The intended data and required result", "Only the final line number", "That comments are removed"], answer: 1, explanation: "Knowing the input, output, and conditions prevents using a language feature incorrectly." },
-    { question: `A reliable ${title} solution should also be:`, options: ["Impossible to debug", "Tested with normal and edge cases", "Dependent on magic numbers", "Free of comments"], answer: 1, explanation: "Testing both typical inputs and boundary cases helps reveal mistakes." },
-    { question: `Which learning habit best strengthens your understanding of ${concept}?`, options: ["Memorize output without experiments", "Modify examples and predict the result before running", "Skip all practice exercises", "Use many unrelated features"], answer: 1, explanation: "Small experiments with a prediction and result help build accurate mental models." }
+    { question: `What is the main idea in this "${title}" lesson?`, options: [concept, "Changing every variable at random", "Deleting Python code", "Drawing a picture"], answer: 0, explanation: `${concept} is the main skill taught in this lesson.` },
+    { question: `Which code shows the lesson's central use of ${concept}?`, options: ["print('Hello')", "open_file_only()", code, "click_the_screen()"], answer: 2, explanation: `The listed code is a direct example of ${concept}.` },
+    { question: `What output should the shown example produce?`, options: ["Nothing happens", "An image opens", output, "The file is deleted"], answer: 2, explanation: `Following the example step by step produces ${output}.` },
+    { question: `Which beginner mistake is common when using ${concept}?`, options: [mistake, "Testing the code", "Reading the result", "Adding useful comments"], answer: 0, explanation: `The common mistake is ${mistake}.` },
+    { question: `How can a beginner investigate this code more safely?`, options: ["Guess without reading it", "Change one small part and predict the result", "Remove all variable names", "Skip every test"], answer: 1, explanation: "Small changes make it easier to see cause and effect." },
+    { question: `Which choice is a real-world use of ${concept}?`, options: ["Turning a personal message into a result", "Decorating a desk", "Stopping a clock", "Making the lesson disappear"], answer: 0, explanation: `${concept} can help a program turn information into a useful result.` },
+    { question: `Which practice is usually helpful before changing ${concept}?`, options: ["Read each line", "Delete the example", "Hide the output", "Ignore errors"], answer: 0, explanation: "Reading and understanding each line helps locate the problem." },
+    { question: `What should you do after changing code that uses ${concept}?`, options: ["Run or test it and compare with your prediction", "Never test it", "Remove the output", "Copy another lesson"], answer: 0, explanation: "Testing confirms whether the change behaved as expected." },
+    { question: `Which action is best for a beginner learning ${concept}?`, options: ["Try one small example", "Memorize 100 lines", "Avoid practice", "Use several unrelated ideas"], answer: 0, explanation: "A small, focused example makes the concept easier to understand." },
+    { question: `What is one key habit for learning ${concept}?`, options: ["Explain the result in simple words", "Skip line-by-line reading", "Hide every mistake", "Use unclear names"], answer: 0, explanation: "Explaining the result helps confirm that you understand the concept." }
   ];
 }
 
-export const lessons = lessonSeeds.map(([title, concept, level, objective], i) => {
+export const lessons = lessonSeeds.map((seed, i) => {
+  const [title, concept, level, objective, code, output, exerciseKind, exerciseTwoLabel, solutionOne, solutionTwo, mistake] = seed;
   const number = i + 1;
   const id = `python-${String(number).padStart(2, "0")}`;
   const minutes = level === "beginner" ? 25 : level === "intermediate" ? 35 : 45;
+  const applications = [
+    `A real app can use ${concept} to turn student information into a clear result.`,
+    `A game, school tool, or homework checker can use ${concept} to organize a task.`,
+    `When a program gets harder, this idea helps keep each step understandable.`
+  ];
+
   return {
     id,
     number,
@@ -73,27 +85,40 @@ export const lessons = lessonSeeds.map(([title, concept, level, objective], i) =
     minutes,
     objectives: [
       objective,
-      `Recognize when ${concept} is the appropriate Python tool.`,
-      "Practice the idea in a small, verifiable example."
+      `Explain ${concept} using simple words and a short example.`,
+      `Use ${concept} in a small Python program and check the result.`
     ],
-    summary: `${title} introduces ${concept} as a practical Python concept. You will connect the idea to a readable example, explain how it behaves, and apply it through guided exercises.`,
+    summary: `${title} teaches ${concept} with short steps, clear code, and useful practice.`,
     explanation: [
-      `Python represents instructions as statements that run from top to bottom unless control structures change that flow. In this lesson, ${concept} helps you express one important part of that flow. The key is to identify the input, the operation, and the expected result before writing code.`,
-      `Read a small example line by line. Notice how names describe data, how operators or calls perform work, and how output communicates the result. Changing one value is a useful way to test whether you understand the behavior instead of merely copying syntax.`,
-      `As programs grow, use whitespace and comments carefully. Choose a small purpose for each block, avoid unnecessary complexity, and test the result with more than one input. These habits make ${concept} easier to combine with later lessons.`
+      `${title} is about ${concept}. Start with the problem first: decide what information the program needs and what answer you want. Then add only the Python step that handles that idea.`,
+      `Read the example from top to bottom. Each line has one main job. A name or value may change, but the steps stay in the same order unless the code uses a decision or loop.`,
+      `Try the example with a small new value. Predict the output before you change it. This helps you learn why the code works instead of copying it without understanding.`
     ],
-    code: concept === "first programs"
-      ? `print("Welcome to CodeBridge")\nprint("My Python journey starts here")`
-      : `# Demonstrate ${concept}\nname = "Avery"\nprint(f"Learning {concept} with {name}")`,
-    applications: [
-      `User onboarding and settings interfaces use ${concept} to transform entered information into a clear result.`,
-      `Data analysis, games, school projects, and automation scripts all use ${concept} as a building block.`,
-      `When debugging, trace which values enter and leave the code that uses ${concept}.`
+    code,
+    codeExamples: [
+      { code, output, explanation: `This example demonstrates ${concept}. Follow the lines one at a time and compare the output with your prediction.` },
+      { code: solutionOne, output: "A short result produced by this practice example.", explanation: "This second example uses the same idea with a relatable name or value." }
+    ],
+    applications,
+    mistakes: [
+      `A common beginner mistake is ${mistake}`,
+      "Check the exact spelling of names and Python keywords.",
+      "Compare the current code with the example and test one small change at a time."
     ],
     exercises: [
-      { instruction: `Write a short Python example that demonstrates ${concept}. Use a meaningful variable name and print the result.`, hint: "Start with one data value, perform the lesson operation, then print or explain the outcome.", solution: `# Starter solution\nvalue = "CodeBridge"\nprint(f"{value}: {concept}")` },
-      { instruction: `Modify the example for a second real-world case, then add a comment explaining the result.`, hint: "Reuse the same structure but change the input and expected output.", solution: `# Another real-world case\nitem = "Python lesson"\nstatus = "in progress"\nprint(f"{item}: {status}")` }
+      {
+        instruction: `1. ${exerciseKind}. Use clear names and print or display the result. Expected result: a working example that shows ${concept}.`,
+        hint: `Start with the simple example above. Change one value and keep the same structure.`,
+        solution: solutionOne,
+        expectedOutput: "The program should run and display a clear result that matches the entered values."
+      },
+      {
+        instruction: `2. ${exerciseTwoLabel}. Apply ${concept} more independently. Expected output: a readable, relevant result that fits the example situation.`,
+        hint: `Plan the input, the ${concept} step, and the final output before writing the code.`,
+        solution: solutionTwo,
+        expectedOutput: "The program should use the concept correctly and print or display a meaningful result."
+      }
     ],
-    quiz: makeQuiz(title, concept, i)
+    quiz: makeQuiz(title, concept, code, output, mistake)
   };
 });

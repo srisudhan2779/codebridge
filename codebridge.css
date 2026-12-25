@@ -1796,6 +1796,29 @@ h2 {
 	gap: 18px;
 }
 
+.exercise-expected {
+	margin: 10px 0;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.exercise-save-status {
+	min-height: 18px;
+	margin: 8px 0 0;
+	color: var(--cyan-300);
+	font-family: "DM Mono", monospace;
+	font-size: 11px;
+}
+
+.lesson-code-example {
+	margin-bottom: 20px;
+}
+
+.lesson-code-example h3 {
+	margin: 16px 0 8px;
+	font-size: 14px;
+}
+
 .exercise-ai-tutor {
 	border-color: rgba(140, 228, 238, 0.55) !important;
 	color: var(--cyan-300) !important;
